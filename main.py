@@ -10,6 +10,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate self-check: the scorer accepts UTF-8 text of 1 to 280 characters.
+    assert 1 <= len(LINE) <= 280, f"line is {len(LINE)} characters"
+    assert LINE.strip(), "line must not be only white space"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
